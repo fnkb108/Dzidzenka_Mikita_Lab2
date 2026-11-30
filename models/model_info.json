@@ -1,0 +1,20 @@
+{
+  "model": "Poly2 + Ridge (FE, log1p target)",
+  "best_params": {
+    "model__regressor__alpha": 210.0
+  },
+  "selection_metric": "RMSE",
+  "cv_rmse": 5254.76,
+  "valid_clean": {
+    "R2": 0.8992,
+    "MAE": 3542.1805,
+    "RMSE": 5321.5585
+  },
+  "valid_raw": {
+    "R2": 0.8822,
+    "MAE": 3733.7331,
+    "RMSE": 5822.8839
+  },
+  "baseline_valid_clean_rmse": 17378.69,
+  "trained_on_rows": 9726
+}
