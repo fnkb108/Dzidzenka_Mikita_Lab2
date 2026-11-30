@@ -79,7 +79,7 @@ def fix_target_units(y):
     return arr
 
 def regression_metrics(y_true, y_pred):
-    """Вычисляет следующие метрики: R2, MAE, RMSE."""
+    """Вычисляет следующие метрики: R2, MAE, RMSE"""
     return {
         "R2": float(r2_score(y_true, y_pred)),
         "MAE": float(mean_absolute_error(y_true, y_pred)),
@@ -88,15 +88,14 @@ def regression_metrics(y_true, y_pred):
 
 
 class RentBaseCleaner(BaseEstimator, TransformerMixin):
-    """детерминированная построчная очистка без обучения статистик.
+    """Детерминированная построчная очистка без обучения статистик
 
-    Fixes:
+    Что исправляет:
     - нормализует renovation в renovation_clean;
     - заменяет ``metro_distance_m == 99999`` на NaN и создает ``has_metro``;
-    - устанавливает ``kitchen_area_clean = 0`` для студий (``rooms == 0``) и добавляет ``is_studio``;
+    - устанавливает ``kitchen_area_clean = 0`` для студий (``rooms == 0``) и создает ``is_studio``;
     - разделяет ``seller_type == 'агентство'`` и заполняет структурные пропуски ``owner_rating``;
-    - заменяет ``ceiling_height > cap_ceiling`` и
-      ``living_area > total_area`` на NaN для последующей импутации;
+    - заменяет ``ceiling_height > cap_ceiling`` и ``living_area > total_area`` на NaN для последующей импутации;
     - ограничивает ``floor_clean = min(floor, floors_total)``.
     """
 
@@ -140,7 +139,7 @@ class RentBaseCleaner(BaseEstimator, TransformerMixin):
         return X
 
     def get_feature_names_out(self, input_features=None):
-        """: возвращает список исходных и добавленных колонок"""
+        """Возвращает список исходных и добавленных колонок"""
         added = [
             "renovation_clean",
             "has_metro",
@@ -158,7 +157,7 @@ class RentBaseCleaner(BaseEstimator, TransformerMixin):
 
 
 class GroupMedianImputer(BaseEstimator, TransformerMixin):
-    """Ввод пропущенных значений для ``колонок`` медианой соответствующей группы обученной на ``train``."""
+    """Ввод пропущенных значений для ``колонок`` медианой соответствующей группы обученной на ``train``"""
 
     def __init__(self, column, by):
         self.column = column
@@ -184,7 +183,7 @@ class GroupMedianImputer(BaseEstimator, TransformerMixin):
 
 
 class RentFeatureGenerator(BaseEstimator, TransformerMixin):
-    """Генерация доменных признаков (без обучения статистик)."""
+    """Генерация доменных признаков (без обучения статистик)"""
 
     def __init__(self, add_ratios=True, add_nonlinear=True, add_era=True, add_date=True):
         self.add_ratios = add_ratios
@@ -331,8 +330,8 @@ FE_CAT_COLS = [
 
 
 def make_base_preprocessor():
-    """Базовый Pipeline: очистка аномалий, заполнение пропусков (медиана / 'Не указано'),
-    масштабирование числовых и One-Hot-кодирование категориальных признаков."""
+    """Базовый Pipeline: очистка аномалий, заполнение пропусков,
+    масштабирование числовых и One-Hot-кодирование категориальных признаков"""
     num_pipe = Pipeline([
         ("imputer", SimpleImputer(strategy="median")),
         ("scaler", StandardScaler()),
